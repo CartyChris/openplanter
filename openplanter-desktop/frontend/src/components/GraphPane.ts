@@ -1,5 +1,7 @@
 /** Graph pane: 2D investigative graph (Cytoscape.js). */
 import type { GraphData } from "../api/types";
+import { openBrainExplorer } from "./BrainExplorer";
+import "./brainExplorer.css";
 import { getNodeProvenance } from "../api/researchGraph";
 import { safeSourceUrl } from "../api/runTelemetry";
 import { getGraphData, readWikiFile } from "../api/invoke";
@@ -158,6 +160,22 @@ export function createGraphPane(): HTMLElement {
   let sessionFilterActive = false;
   let threeCleanup: (() => void) | null = null;
   let currentData: GraphData | null = null;
+  const exploreBtn = document.createElement("button");
+  exploreBtn.textContent = "Explore brain";
+  exploreBtn.className = "graph-explore-btn";
+  exploreBtn.disabled = true;
+  exploreBtn.onclick = () => {
+    if (!currentData) return;
+    const snapshot = currentData;
+    openBrainExplorer(snapshot, id => {
+      const node = snapshot.nodes.find(item => item.id === id);
+      if (!node) return;
+      const connectedIds = new Set(snapshot.edges.flatMap(edge => edge.source === id ? [edge.target] : edge.target === id ? [edge.source] : []));
+      if (!threeCleanup) focusNode(id);
+      showDetail({ ...node, connectedNodes: snapshot.nodes.filter(item => connectedIds.has(item.id)) });
+    });
+  };
+  toolbar.append(exploreBtn);
 
   modeBtn.addEventListener("click", () => {
     if (!currentData) return;
@@ -469,6 +487,7 @@ export function createGraphPane(): HTMLElement {
 
   function initializeWithData(data: GraphData): void {
     currentData = data;
+    exploreBtn.disabled = false;
     // Remove placeholder if present
     const placeholder = pane.querySelector(".graph-placeholder");
     if (placeholder) placeholder.remove();
@@ -512,6 +531,7 @@ export function createGraphPane(): HTMLElement {
       if (data.nodes.length > 0) {
         initializeWithData(data);
       } else {
+        initializeWithData(data);
         showPlaceholder(pane, "Knowledge Graph \u2014 no wiki data");
       }
     } catch (e) {

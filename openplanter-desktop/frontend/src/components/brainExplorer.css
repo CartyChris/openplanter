@@ -1,0 +1,22 @@
+.brain-explorer-backdrop { position: fixed; inset: 0; z-index: 10000; background: #0009; display: flex; justify-content: center; align-items: center; padding: 12px; }
+.brain-explorer { background: var(--bg-primary, #15191c); color: var(--text-primary, #f1f4f2); border: 1px solid var(--border, #52615a); border-radius: 12px; width: 100%; max-width: 720px; max-height: calc(100dvh - 24px); display: flex; flex-direction: column; box-shadow: 0 24px 80px #0006; }
+.brain-explorer header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border, #52615a); }
+.brain-explorer h2 { font-size: 20px; margin: 0; }
+.brain-explorer-body { overflow-y: auto; overscroll-behavior: contain; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.brain-explorer p { margin: 0; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.brain-explorer .brain-summary { font-weight: 600; }
+.brain-explorer button, .brain-explorer input[type="search"], .brain-explorer select, .graph-explore-btn { min-height: 44px; border: 1px solid var(--border, #52615a); border-radius: 6px; padding: 10px 12px; background: var(--bg-secondary, #242b27); color: inherit; font: inherit; }
+.brain-explorer input[type="search"], .brain-explorer select { font-size: 16px; width: 100%; min-width: 0; }
+.brain-explorer button { cursor: pointer; text-align: left; overflow-wrap: anywhere; }
+.brain-explorer button:hover { background: var(--bg-hover, #35463b); }
+.brain-explorer :focus-visible { outline: 2px solid var(--accent, #80b994); outline-offset: 3px; }
+.brain-explorer summary { min-height: 44px; padding: 12px 0; cursor: pointer; font-size: 14px; }
+.brain-explorer details > select, .brain-explorer details > button, .brain-explorer details > p { margin-bottom: 10px; }
+.brain-isolated { display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 14px; }
+.brain-isolated input { width: 20px; height: 20px; }
+.brain-node-list { display: flex; flex-direction: column; gap: 12px; }
+.brain-node-list article { border: 1px solid var(--border, #52615a); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.brain-node-list details > button { display: block; width: 100%; }
+.brain-path { display: flex; flex-direction: column; gap: 12px; }
+.brain-path-step { display: flex; flex-direction: column; gap: 6px; border-left: 2px solid var(--accent, #80b994); padding-left: 12px; }
+.brain-path-step span { font-size: 13px; overflow-wrap: anywhere; }
